@@ -1,0 +1,2 @@
+import { TOOLS_LINKS } from '@/lib/constants';
+export default function OtherServicesAndTools({exceptionLink}: {exceptionLink?:string}) { return <section className="py-12"><h2 className="text-2xl mb-6">Developer tools</h2><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{TOOLS_LINKS.filter(t=>t.link!==exceptionLink).map(t=><a key={t.link} href={t.link} className="card p-5 font-bold text-accent">{t.title}</a>)}</div></section>; }

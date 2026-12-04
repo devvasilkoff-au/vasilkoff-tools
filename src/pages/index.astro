@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {TOOLS_LINKS} from '../lib/constants';
+const descriptions=['Paste formatted text from Word, Google Docs, or the web and turn it into clean Markdown.','Convert HTML into readable Markdown, with support for tables and formatting.','Turn Markdown into HTML for documentation, release notes, and web pages.','Build Markdown tables visually or paste spreadsheet data to get started.','Compare time zones, find working hour overlaps, and share your team’s availability.','Generate and download PAD XML for your software distribution listings.'];
+---
+<Layout>
+<main class="container max-w-6xl mx-auto px-4 py-20">
+<div class="heading max-w-3xl"><p class="text-accent font-bold mb-4">VASILKOFF TOOLS</p><h1 class="!text-4xl sm:!text-5xl mb-6">Developer tools</h1><p>Everyday tools for writing, building, and working across time zones. Free to use, right in your browser.</p></div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">{TOOLS_LINKS.map((t,i)=><a href={t.link} class="card p-7 flex flex-col gap-4"><h2 class="text-xl">{t.title}</h2><p class="text-muted grow">{descriptions[i]}</p><span class="text-accent font-bold mt-3">Open tool</span></a>)}</div>
+<p class="text-muted mt-10">Conversions and generated files are processed in your browser.</p>
+</main>
+</Layout>

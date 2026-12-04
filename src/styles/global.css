@@ -1,0 +1,1315 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.cjs';
+
+@custom-variant dark ([data-theme="dark"] &);
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface2: #f4f4f5;
+  --text: #0b0f14;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #7f1d1d;
+  --accentHover: #a21c1c;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-hover: 0 20px 44px rgba(15, 23, 42, 0.18);
+  --motion-duration-fast: 180ms;
+  --motion-duration-medium: 320ms;
+  --motion-duration-slow: 560ms;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-distance-md: 24px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #090D12;
+  --surface: #121824;
+  --surface2: #1B2332;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --border: #1E293B;
+  --accent: #FF5A5A;
+  --accentHover: #FF7F7F;
+  --heading-color: var(--text);
+  --shadow: 0 10px 30px rgba(0,0,0,.55);
+  --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+/*
+ * Tailwind's neutral utilities are used throughout older pages. Keep them
+ * theme-aware centrally so a light-mode text or surface class cannot become
+ * unreadable when the site theme changes.
+ */
+:root[data-theme="dark"] .text-gray-900,
+:root[data-theme="dark"] .text-gray-800,
+:root[data-theme="dark"] .text-slate-900,
+:root[data-theme="dark"] .text-slate-800 {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .text-gray-700,
+:root[data-theme="dark"] .text-gray-600,
+:root[data-theme="dark"] .text-gray-500,
+:root[data-theme="dark"] .text-gray-400,
+:root[data-theme="dark"] .text-slate-600,
+:root[data-theme="dark"] .text-slate-500,
+:root[data-theme="dark"] .text-slate-400,
+:root[data-theme="dark"] .text-slate-300 {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-gray-50,
+:root[data-theme="dark"] .bg-gray-100,
+:root[data-theme="dark"] .bg-gray-200,
+:root[data-theme="dark"] .bg-neutral-100 {
+  background-color: var(--surface);
+}
+
+:root[data-theme="dark"] .border-gray-200,
+:root[data-theme="dark"] .border-gray-300,
+:root[data-theme="dark"] .border-gray-400 {
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] [contenteditable],
+:root[data-theme="dark"] select {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Utility classes for CSS variables */
+.text-text {
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-bg {
+  background-color: var(--bg);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.bg-surface2 {
+  background-color: var(--surface2);
+}
+
+.border-border {
+  border-color: var(--border);
+}
+
+/* Dark mode text color utilities */
+:root[data-theme="dark"] .dark\:text-accent {
+  color: var(--accent);
+}
+
+:root[data-theme="dark"] .dark\:\!text-text {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .dark\:text-muted {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .dark\:text-bg {
+  color: var(--bg);
+}
+
+:root[data-theme="dark"] .dark\:text-text {
+  color: var(--text);
+}
+
+/* Hero text styling with theme support */
+.hero-text {
+  color: rgba(0, 0, 0, 0.8); /* Light mode: dark text */
+}
+
+:root[data-theme="dark"] .hero-text {
+  color: var(--text); /* Dark mode: light text */
+}
+
+.dark\:bg-accent {
+  background-color: var(--accent);
+}
+
+.dark\:bg-text {
+  background-color: var(--text);
+}
+
+.dark\:hover\:bg-accentHover:hover {
+  background-color: var(--accentHover);
+}
+
+/* ===== SCROLL REVEAL ANIMATIONS ===== */
+.scroll-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  transition: opacity var(--reveal-duration, 680ms) var(--reveal-easing, var(--motion-ease-emphasized)) var(--reveal-delay, 0ms),
+              transform var(--reveal-duration, 680ms) var(--reveal-easing, var(--motion-ease-emphasized)) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal-fade {
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-reveal-fade-up {
+  transform: translate3d(0, var(--reveal-distance, var(--reveal-distance-md)), 0);
+}
+
+.scroll-reveal-fade-down {
+  transform: translate3d(0, calc(var(--reveal-distance, var(--reveal-distance-md)) * -1), 0);
+}
+
+.scroll-reveal-fade-left {
+  transform: translate3d(var(--reveal-distance, var(--reveal-distance-md)), 0, 0);
+}
+
+.scroll-reveal-fade-right {
+  transform: translate3d(calc(var(--reveal-distance, var(--reveal-distance-md)) * -1), 0, 0);
+}
+
+.scroll-reveal-scale {
+  transform: translate3d(0, 12px, 0) scale(0.96);
+}
+
+.scroll-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+@layer base {
+  ul {
+    list-style: disc;    /* For unordered lists (bullets) */
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10001;
+  transform: translateY(calc(-100% - 2rem));
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #7f1d1d;
+  color: #ffffff;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+*:focus {
+    outline: 1px dotted silver;
+}
+
+.text-red-900:focus {
+    @apply border-b-2 border-red-900;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    @apply scroll-mt-20;
+}
+
+
+
+.gradient-fade-up {
+    background: linear-gradient(to top, var(--surface), transparent);
+    margin-bottom: -1px;
+    transition: height 0.5s ease-in-out;
+}
+
+.gradient-fade-down {
+    background: linear-gradient(to bottom, var(--surface), transparent);
+    pointer-events: none;
+
+}
+
+.card img {
+    @apply object-cover object-top grayscale transition duration-200 hover:grayscale-0;
+}
+
+/* Input fields */
+.form-input {
+  @apply mt-1 w-full rounded-md border p-3 outline-none transition;
+  color: var(--text);
+  background-color: var(--surface2);
+  border-color: var(--border);
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.editor-field {
+  padding: 1rem;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+[contenteditable],
+select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus,
+[contenteditable]:focus,
+select:focus {
+  box-shadow: 0 0 0 2px rgba(109, 0, 0, 0.1);
+}
+
+/* Ensure smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-reveal,
+  .card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.status-container {
+    padding: 24px;
+}
+
+.btn {
+    border-width: 1px;
+    @apply cursor-pointer inline-block rounded-xl bg-white border-solid border-red-900 py-4 px-7 text-center text-sm font-extrabold uppercase text-black transition hover:bg-red-950 hover:text-white;
+}
+
+/* Primary Red Buttons in Dark Mode */
+:root[data-theme="dark"] .btn-red,
+:root[data-theme="dark"] .readmore-btn,
+:root[data-theme="dark"] li.button,
+:root[data-theme="dark"] button.bg-red-950,
+:root[data-theme="dark"] a.bg-red-950,
+:root[data-theme="dark"] .filter-btn.bg-red-950 {
+    border-style: solid;
+    border-width: 1px;
+    background-color: #D32F2F;
+    border-color: #EF5350;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+/* Variant: red background button (for use on light backgrounds) */
+.btn-red {
+    border-width: 1px;
+    @apply cursor-pointer inline-block rounded-xl bg-red-950 border-solid border-red-900 py-4 px-7 text-center text-sm font-extrabold uppercase text-white transition hover:bg-white hover:text-black;
+    min-width: 132px;
+}
+
+:root[data-theme="dark"] .btn-red:hover,
+:root[data-theme="dark"] .readmore-btn:hover,
+:root[data-theme="dark"] .readmore-btn:focus-visible,
+:root[data-theme="dark"] li.button:hover,
+:root[data-theme="dark"] button.bg-red-950:hover,
+:root[data-theme="dark"] a.bg-red-950:hover,
+:root[data-theme="dark"] .filter-btn.bg-red-950:hover,
+:root[data-theme="dark"] .group:hover .readmore-btn,
+:root[data-theme="dark"] .group:focus-within .readmore-btn {
+    background-color: #E53935;
+    border-color: #E53935;
+    color: #ffffff;
+}
+
+/* Secondary/Outline Buttons in Dark Mode */
+:root[data-theme="dark"] .btn,
+:root[data-theme="dark"] .btn-132 {
+    border-style: solid;
+    border-width: 1px;
+    background-color: var(--surface2);
+    border-color: var(--border);
+    color: var(--text);
+    box-shadow: none;
+}
+
+:root[data-theme="dark"] .btn:hover,
+:root[data-theme="dark"] .btn-132:hover {
+    background-color: var(--surface);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.btn-132 {
+    border-width: 1px;
+    @apply cursor-pointer inline-block rounded-xl bg-white border-solid border-red-900 py-4 px-7 text-center text-sm font-extrabold uppercase text-black transition hover:bg-red-950 hover:text-white;
+    min-width: 132px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    @apply bg-white shadow-md rounded-xl;
+  overflow: hidden;
+  transition: transform var(--motion-duration-medium) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-medium) var(--motion-ease-standard),
+    background-color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(127, 29, 29, 0.4);
+}
+
+.readmore-btn {
+    border-width: 1px;
+    @apply flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-solid border-red-900 bg-red-950 text-white transition;
+}
+
+.group:hover .readmore-btn,
+.group:focus-within .readmore-btn,
+.readmore-btn:hover,
+.readmore-btn:focus-visible {
+    @apply bg-white text-black;
+}
+
+:root[data-theme="dark"] .card {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .card:hover,
+:root[data-theme="dark"] .card:focus-within {
+    border-color: rgba(239, 83, 80, 0.4);
+}
+
+:root[data-theme="dark"] .card .text-black,
+:root[data-theme="dark"] .card .text-gray-900,
+:root[data-theme="dark"] .card .text-gray-800 {
+    color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .card .text-gray-700,
+:root[data-theme="dark"] .card .text-gray-600 {
+    color: var(--muted) !important;
+}
+
+/* FAQ border effect */
+.faq-item {
+    --faq-border-color: var(--text);
+    position: relative;
+    overflow: hidden;
+}
+
+.faq-item > :not(.square-shape) {
+    position: relative;
+    z-index: 1;
+}
+
+.square-shape {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.square-shape::before,
+.square-shape::after {
+    position: absolute;
+    content: "";
+    top: 0px;
+    left: 0px;
+    width: 7px;
+    height: 2px;
+    background: var(--faq-border-color);
+    transition: width 0.45s ease, height 0.45s ease;
+}
+
+.square-shape::after {
+    width: 2px;
+    height: 8px;
+}
+
+.square-shape.right {
+    transform: rotate(180deg);
+}
+
+.square-shape-hover:hover .square-shape::before,
+.square-shape-hover:focus-within .square-shape::before {
+    width: 100%;
+}
+
+.square-shape-hover:hover .square-shape::after,
+.square-shape-hover:focus-within .square-shape::after {
+    height: 100%;
+}
+
+:root[data-theme="dark"] .text-red-950 {
+    color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .text-red-900 {
+    color: var(--accent) !important;
+}
+
+:root[data-theme="dark"] .hover\:text-red-900:hover,
+:root[data-theme="dark"] .hover\:text-red-950:hover {
+    color: var(--accentHover) !important;
+}
+
+:root[data-theme="dark"] .group:hover .group-hover\:text-red-900,
+:root[data-theme="dark"] .group:hover .group-hover\:text-red-950 {
+    color: var(--accentHover) !important;
+}
+
+html {
+    background: var(--bg);
+    color: var(--text);
+    /*linear-gradient(to bottom, #fff, #000);*/
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+    @apply font-extrabold;
+    color: var(--heading-color, #450a0a);
+}
+
+.heading {
+    /* Alignment belongs to the layout: use text-center explicitly for centered sections. */
+    @apply mb-10 lg:mb-14 sm:mb-4;
+}
+
+.lists ol {
+    list-style-type: decimal;
+}
+
+.lists ul {
+    list-style: square;
+    list-style-position: inside;
+}
+
+
+.heading h1 {
+    @apply mb-3 text-3xl;
+}
+
+.heading h2 {
+    @apply text-2xl;
+}
+
+.heading h3 {
+    @apply text-xl;
+}
+
+.heading p {
+    @apply text-xl text-gray-600;
+}
+
+:root[data-theme="dark"] .heading p {
+    color: var(--muted);
+}
+
+article a {
+    @apply text-red-900 hover:underline hover:text-red-950;
+}
+
+:root[data-theme="dark"] article a {
+    color: var(--accentHover);
+}
+
+:root[data-theme="dark"] article a:hover {
+    color: var(--accent);
+}
+
+
+.filter-btn {
+    @apply px-2 hover:bg-red-950 hover:text-white;
+}
+
+.blackheading {
+    @apply text-xl text-black text-left;
+}
+
+/* Header */
+
+header .menus {
+  @apply fixed right-0 top-0 z-52 h-screen w-full max-w-sm gap-9 bg-white lg:static lg:h-auto lg:max-w-none;
+  transition: transform var(--motion-duration-medium) var(--motion-ease-emphasized), opacity var(--motion-duration-fast) ease, background-color var(--motion-duration-fast) ease;
+  box-shadow: var(--shadow-hover);
+}
+
+:root[data-theme="dark"] header .menus {
+    background: var(--surface);
+    color: var(--text);
+}
+
+header .menus>ul {
+    /* Removed divide utilities to drop menu dividers */
+    @apply relative flex flex-col font-bold text-black lg:flex-row lg:items-center lg:gap-11 lg:p-0;
+}
+
+:root[data-theme="dark"] header .menus>ul {
+    color: var(--text);
+}
+
+header .menus>ul li {
+  @apply flex items-center justify-between py-4 px-4 lg:px-0 lg:py-6;
+  transition: transform var(--motion-duration-fast) ease, color var(--motion-duration-fast) ease;
+}
+
+header .menus>ul li:hover,
+header .menus>ul li:focus-within {
+  transform: translateY(-1px);
+}
+
+header a.link {
+    @apply hover:text-red-950;
+}
+
+:root[data-theme="dark"] header a.link:hover {
+    color: var(--accentHover);
+}
+
+header .menus>ul li>a {
+  @apply px-4 rounded-md;
+  transition: color var(--motion-duration-fast) ease, background-color var(--motion-duration-fast) ease, transform var(--motion-duration-fast) ease;
+}
+
+header .menus>ul li>a.active {
+  @apply text-red-950;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="dark"] header .menus>ul li>a {
+    color: var(--text);
+}
+
+:root[data-theme="dark"] header .menus>ul li>a.active {
+    color: var(--accentHover);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  header .menus {
+    box-shadow: none;
+  }
+
+  body.menu-open {
+    overflow: auto;
+  }
+}
+
+.pulsing-text {
+    animation: pulse 2s infinite;
+}
+
+.pulsing-button {
+    animation: pulse 3s infinite;
+}
+
+.button:focus {
+    outline: none;
+}
+
+li.button {
+    color: #fff;
+    background-color: #6d0000;
+    border: 1px solid #7f0f24;
+    border-radius: 0.75rem;
+    margin: 0px 4px;
+    cursor: pointer;
+    height: 60px;
+}
+
+footer ul {
+    list-style-type: none;
+}
+
+li.button:hover  {
+    color: antiquewhite;
+}
+
+a.button {
+    position: relative;
+}
+
+.cta-button {
+  overflow: hidden; /* This is key to contain the reflection */
+}
+
+/* The pseudo-element that will be our reflection */
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%; /* Start off-screen */
+  width: 50%; /* The width of the reflection highlight */
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg); /* Tilt the reflection */
+  animation: shine 2.5s infinite linear; /* Apply the animation */
+  animation-delay: 4s; /* Wait 4s before each animation */
+}
+
+/* The animation that moves the reflection */
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+
+    70% {
+        transform: scale(1);
+        opacity: 1.0;
+    }
+
+    100% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+}
+
+
+/* Default horizontal table organization */
+
+.time-table {
+    display: table;
+    width: 100%;
+}
+
+.time-table-row {
+    display: table-row;
+}
+
+.time-table-cell {
+    display: table-cell;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Mobile view: vertical table organization */
+@media (max-width: 768px) {
+    .time-table {
+        display: block;
+    }
+
+    .time-table-row {
+        display: block;
+    }
+
+    .time-table-cell {
+        display: block;
+        width: 100%;
+    }
+
+    .time-table-cell.hour {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.markdown {
+  @apply text-lg leading-relaxed;
+}
+
+.markdown p,
+.markdown ul,
+.markdown blockquote {
+  @apply my-6;
+}
+
+.markdown h2 {
+  @apply text-3xl mt-12 mb-4 leading-snug;
+}
+
+.markdown h3 {
+  @apply text-2xl mt-8 mb-4 leading-snug;
+}
+
+.markdown h4 {
+  @apply text-xl font-bold underline;
+}
+
+.markdown li {
+  position: relative;
+  margin: 5px 0 5px 24px;
+}
+
+.markdown blockquote {
+  @apply border-l-4 border-red-900 pl-5;
+}
+
+.markdown a {
+  @apply text-red-900 underline underline-offset-2 hover:text-red-950;
+}
+
+:root[data-theme="dark"] .markdown a {
+  color: var(--accentHover);
+}
+
+:root[data-theme="dark"] .markdown a:hover {
+  color: var(--accent);
+}
+
+.markdown code {
+  @apply bg-gray-100/50 px-2 py-1 rounded;
+}
+
+.markdown li {
+  list-style-position: outside;
+}
+
+.markdown pre {
+  @apply bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto;
+}
+
+.markdown pre code {
+  @apply bg-transparent p-0;
+}
+
+.markdown table {
+  @apply w-full border-collapse my-8;
+}
+
+.markdown th,
+.markdown td {
+  @apply border border-gray-300 px-3 py-2 align-top;
+}
+
+.markdown thead th {
+  @apply bg-gray-50 font-semibold;
+}
+
+.preview * {
+    color: #333;
+}
+
+.preview td,
+.preview th {
+    text-align: left;
+    border: 1px solid silver;
+    border-collapse: collapse;
+    padding: 5px;
+}
+
+.preview th {
+    font-weight: bold;
+    text-align: center;
+}
+
+
+.theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+.theme-toggle .toggle-track {
+    position: relative;
+    width: 28px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    padding: 1.5px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle .toggle-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(0);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle[data-state="dark"] .toggle-thumb {
+    transform: translateX(13px);
+    background: var(--accentHover);
+}
+
+.theme-toggle .icon {
+    font-size: 8px;
+}
+
+.theme-toggle[data-state="light"] .icon-sun {
+    color: var(--accent);
+}
+
+.theme-toggle[data-state="light"] .icon-moon {
+    color: var(--muted);
+}
+
+.theme-toggle[data-state="dark"] .icon-sun {
+    color: var(--muted);
+}
+
+.theme-toggle[data-state="dark"] .icon-moon {
+    color: var(--accentHover);
+}
+
+.bg-morning { background: #d4f682; color: #1a1a1a; }
+.bg-working { background: #00e676; color: #0b0f14; }
+.bg-evening { background: #f8b000; color: #0b0f14; }
+.bg-sleeping { background: #f86874; color: #0b0f14; }
+.bg-outside { background: #a3a3a3; color: #0b0f14; }
+
+/* ===== AI CHAT LAUNCHER BUTTON ===== */
+.chat-launcher-btn {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: #7f1d1d;
+  color: #ffffff;
+  box-shadow: 0 22px 50px rgba(127, 29, 29, 0.38);
+  transition: transform 200ms ease, background-color 200ms ease;
+  cursor: pointer;
+  /* Prevent horizontal scroll overflow */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.chat-launcher-btn:hover {
+  transform: translateY(-2px);
+  background-color: #450a0a;
+}
+
+.chat-launcher-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 0 0 4px #070c14;
+}
+
+@media (min-width: 640px) {
+  .chat-launcher-btn {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+}
+
+/* Keep direct WhatsApp contact above the AI launcher with a 12px gap. */
+.whatsapp-launcher-btn {
+  bottom: 5.75rem;
+  background-color: #128c4a;
+  box-shadow: 0 8px 24px rgba(18, 140, 74, 0.25);
+}
+
+.whatsapp-launcher-btn:hover {
+  background-color: #0b6b38;
+}
+
+@media (min-width: 640px) {
+  .whatsapp-launcher-btn {
+    bottom: 6.25rem;
+  }
+}
+
+.chat-launcher-btn__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.chat-launcher-btn__ping {
+  position: absolute;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.chat-launcher-btn__icon {
+  position: relative;
+}
+
+/* ===== AI CHAT DIALOG ===== */
+.chat-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.chat-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483002;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .chat-dialog {
+    padding: 1.5rem;
+  }
+}
+
+.chat-dialog__container {
+  position: relative;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #f6f1ef;
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
+  width: min(440px, calc(100vw - 1rem));
+  height: min(820px, calc(100dvh - 1rem));
+}
+
+.chat-dialog__content {
+  position: relative;
+  flex: 1;
+  background-color: #f6f1ef;
+}
+
+.chat-dialog__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.chat-dialog__fallback {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 0.75rem;
+  text-decoration: underline;
+}
+
+.chat-dialog__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: #f6f1ef;
+  padding: 0 1.5rem;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.chat-dialog__spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #7f1d1d;
+  border-radius: 9999px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chat-dialog__iframe {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+  background-color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  .chat-dialog {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .chat-dialog__container {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* ===== AI ESTIMATION POPUP REDESIGN STYLES ===== */
+.modal-spring-in {
+  animation: modalSpringIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.modal-spring-out {
+  animation: modalSpringOut 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes modalSpringIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes modalSpringOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+}
+
+/* Ambient glow animations */
+@keyframes float-glow-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translate(40px, -40px) scale(1.15);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translate(-20px, 30px) scale(0.9);
+    opacity: 0.3;
+  }
+}
+
+@keyframes float-glow-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50px, 30px) scale(0.85);
+    opacity: 0.3;
+  }
+}
+
+.animate-glow-1 {
+  animation: float-glow-1 12s infinite ease-in-out;
+}
+
+.animate-glow-2 {
+  animation: float-glow-2 15s infinite ease-in-out;
+}
+
+/* SVG Line & Node animations */
+@keyframes svg-pipeline-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-svg-flow {
+  stroke-dasharray: 6 4;
+  animation: svg-pipeline-flow 1.8s infinite linear;
+}
+
+@keyframes svg-node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-svg-pulse {
+  transform-origin: center;
+  animation: svg-node-pulse 3s infinite ease-in-out;
+}
+
+@keyframes svg-bulb-glow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-svg-bulb {
+  animation: svg-bulb-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes svg-float-card {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-svg-card {
+  animation: svg-float-card 4s infinite ease-in-out;
+}
+
+/* ===== PORTFOLIO TILES REDESIGN ===== */
+.card.project img {
+  object-fit: contain !important;
+}
+
+.portfolio-card-overlay {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
+  will-change: transform;
+}
+
+/* ===== DARK MODE ENHANCEMENTS ===== */
+
+/* Ensure strong tags stand out clearly in dark mode */
+:root[data-theme="dark"] strong {
+  color: var(--text);
+}
+
+/* Glowing borders on focused inputs/textareas in dark mode */
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):focus,
+:root[data-theme="dark"] textarea:focus,
+:root[data-theme="dark"] [contenteditable]:focus,
+:root[data-theme="dark"] select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 90, 90, 0.25);
+}
+
+/* Custom sleek scrollbars in dark mode */
+:root[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Table header shading in dark mode */
+:root[data-theme="dark"] thead th {
+  background-color: var(--surface2);
+}
+
+body {font-family: "Mulish Variable", sans-serif;}

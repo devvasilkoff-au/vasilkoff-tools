@@ -1,0 +1,38 @@
+{
+  "name": "vasilkoff-tools",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "node tests/smoke.cjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@fontsource-variable/mulish": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "lodash": "^4.18.1",
+    "react": "^19.3.1",
+    "react-animate-height": "^3.2.4",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "react-select": "^5.10.2",
+    "react-timezone-select": "^4.1.0",
+    "rehype-stringify": "^10.0.1",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-heading-id": "^1.0.1",
+    "remark-rehype": "^11.1.2",
+    "tailwindcss": "^4.3.5",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

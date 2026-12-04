@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/mulish';
+import {TOOLS_LINKS} from '../lib/constants';
+const {title='Developer tools | Vasilkoff',description='Free browser-based Markdown converters, table generator, timezone planner, and PAD file generator.',image} = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https://tools.vasilkoff.com');
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
+<title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/>
+{image && <meta property="og:image" content={image}/>}
+<link rel="icon" href="/favicon.ico"/><meta name="theme-color" content="#7f1d1d"/>
+<script is:inline>try {document.documentElement.dataset.theme=localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');} catch {}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="sticky top-0 z-50 bg-surface shadow-md">
+<div class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-4 min-h-20 py-3">
+<a href="/" aria-label="Vasilkoff tools home"><img src="/images/logo-vasilkoff.webp" alt="Vasilkoff" width="104" height="48" class="light-logo"/><img src="/vasilkoff-logo-white.svg" alt="Vasilkoff" width="104" height="48" class="dark-logo"/></a>
+<nav class="flex items-center gap-4 sm:gap-8 font-bold" aria-label="Main navigation"><a href="/">Developer tools</a><a href="https://vasilkoff.com" class="hidden sm:inline">Vasilkoff.com</a><button id="theme-toggle" type="button" class="border border-border rounded-xl px-3 py-2" aria-label="Toggle dark mode">Theme</button></nav>
+</div></header>
+<div id="main-content"><slot/></div>
+<footer class="border-t border-border bg-surface2 mt-12"><div class="max-w-6xl mx-auto px-4 py-12"><div class="grid md:grid-cols-2 gap-8"><div><a href="https://vasilkoff.com" class="text-xl font-extrabold">Vasilkoff Ltd</a><p class="text-muted mt-3">Free tools for developers and distributed teams.</p><p class="mt-4"><a href="https://vasilkoff.com/contact-us">Contact us</a> · <a href="https://vasilkoff.com/privacy-policy">Privacy policy</a></p></div><nav aria-label="Developer tools"><h2 class="text-lg mb-4">Developer tools</h2><ul class="grid sm:grid-cols-2 gap-3">{TOOLS_LINKS.map(t=><li><a href={t.link}>{t.title}</a></li>)}</ul></nav></div><p class="text-muted text-sm mt-10">© {new Date().getFullYear()} Vasilkoff Ltd</p></div></footer>
+<script>document.querySelector('#theme-toggle')?.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('theme',theme)}catch{}});</script>
+<style>.dark-logo{display:none}:global([data-theme="dark"]) .dark-logo{display:block}:global([data-theme="dark"]) .light-logo{display:none}</style>
+</body></html>

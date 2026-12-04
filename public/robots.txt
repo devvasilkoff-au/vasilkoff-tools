@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tools.vasilkoff.com/sitemap.xml

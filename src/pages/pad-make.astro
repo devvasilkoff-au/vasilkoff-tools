@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Page, { metadata } from '../app/tools/pad-make/page';
+---
+<Layout title={metadata.title} description={metadata.description} image={metadata.openGraph?.images?.[0]?.url}>
+<Page client:load />
+</Layout>
